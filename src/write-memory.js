@@ -38,7 +38,7 @@ async function main() {
     await client.writeDoc({
       path: docPath,
       bodyMd,
-      kind: 'note',
+      kind: 'wiki_page',
       title,
       tags: ['manual', 'claude-code', projectName],
       visibility: 'private',

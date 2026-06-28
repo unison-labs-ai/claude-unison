@@ -17,8 +17,11 @@ function getUserFriendlyError(err) {
   if (code === 'not_found' || status === 404) {
     return 'Not found — no brain document exists at this path yet.';
   }
-  if (code === 'invalid_path' || status === 400) {
+  if (code === 'invalid_path') {
     return 'Invalid path — brain document paths must end in .md and start with /private/, /workspace/, or /workspace/teams/<slug>/.';
+  }
+  if (status === 400) {
+    return err?.message || 'Bad request — the brain API rejected the request.';
   }
   if (code === 'rate_limited' || status === 429) {
     return 'Rate limited — too many requests. Will retry next session.';
