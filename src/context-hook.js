@@ -75,7 +75,7 @@ Memory recall is disabled for this session.
       client
         .search(projectName, {
           k: settings.maxSearchResults || 5,
-          kind: ['note', 'wiki_page'],
+          kind: ['wiki_page'],
         })
         .then((r) => r.results || [])
         .catch(handleSearchError('personal')),

@@ -71,7 +71,7 @@ async function main() {
         await client.writeDoc({
           path: docPath,
           bodyMd: newBody,
-          kind: 'note',
+          kind: 'wiki_page',
           title,
           tags,
         });
