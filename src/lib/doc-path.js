@@ -33,8 +33,8 @@ function getPersonalSessionPrefix(cwd) {
 }
 
 /**
- * Returns the /workspace/projects/ root with the repo name embedded in the
- * slug prefix. Documents land at /workspace/projects/<reponame>-<slug>.md —
+ * Returns the /workspace/ root with the repo name embedded in the
+ * slug prefix. Documents land at /workspace/<reponame>-<slug>.md —
  * a single slug segment as required by the brain FS contract.
  */
 function getRepoDocPrefix(cwd) {
@@ -45,7 +45,7 @@ function getRepoDocPrefix(cwd) {
   const basePath = gitRoot || cwd;
   const repoName = getGitRemoteName(basePath) || basePath.split('/').pop() || 'unknown';
   const slug = slugify(repoName);
-  return `/workspace/projects/${slug}-`;
+  return `/workspace/${slug}-`;
 }
 
 /**

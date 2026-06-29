@@ -44,7 +44,7 @@ Run `/claude-unison:status` — it prints your email, masked token, and brain co
 - **SessionStart hook** — on every session open, the plugin searches the Unison brain
   for memories relevant to the current project and injects them as context.
 - **Stop hook** — on every session close, the new transcript turns are saved to your
-  private brain namespace under `/private/sessions/<project-hash>/`.
+  private brain namespace under `/private/notes/session-<project-hash>-<id>.md`.
 
 To trigger manually:
 

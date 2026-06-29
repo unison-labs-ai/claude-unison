@@ -77,7 +77,7 @@ Token priority: `UNISON_TOKEN` env var > `~/.unison-claude/settings.json` > `.cl
 
 - **Auto Capture** — sessions are saved to the brain when Claude Code stops
 - **Auto Recall** — relevant memories are injected at session start
-- **Team Memory** — project knowledge shared across your team (tenant-visible docs)
+- **Team Memory** — project knowledge shared across your team (workspace-visible docs)
 - **Personal Memory** — session transcripts stored privately in your brain namespace
 - **Headless Auth** — machine-auth via email OTP, no browser required
 
@@ -138,7 +138,7 @@ Per-repo overrides. Run `/claude-unison:project-config` or create manually:
 {
   "apiToken": "usk_live_...",
   "personalDocPath": "/private/notes/session-my-project-",
-  "repoDocPath": "/workspace/projects/my-project-"
+  "repoDocPath": "/workspace/my-project-"
 }
 ```
 
@@ -154,8 +154,8 @@ Session transcripts are saved as flat documents under `/private/notes/`, with ea
 file named `session-<project-hash>-<session-id>.md`. The project hash ensures docs
 from different repos don't collide.
 
-Project knowledge (saved via `unison-save`) goes to `/workspace/projects/<repo-name>-<slug>.md` —
-a single flat slug under the `projects` kind, visible to everyone in your workspace.
+Project knowledge (saved via `unison-save`) goes to `/workspace/<repo-name>-<slug>.md` —
+a single flat slug under workspace, visible to everyone in your workspace.
 
 Both layouts use the one-slug-segment format required by the brain FS contract;
 nested subfolders are not used.
